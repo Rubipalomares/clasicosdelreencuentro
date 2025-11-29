@@ -1,0 +1,636 @@
+/* VARIABLES DE DISEÑO VINTAGE */
+:root {
+    --color-primary: #800000; /* Borgoña oscuro, clásico y rico */
+    --color-secondary: #D4AF37; /* Oro pálido/viejo, no tan brillante */
+    --color-text: #4a2d1f; /* Marrón muy oscuro */
+    --color-background: #fdf5e6; /* Crema/Blanco roto, base de pergamino */
+    --color-card-bg: #fffbf5; /* Un blanco más claro para las tarjetas */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Gentium Book Basic', serif;
+}
+
+/* BASE */
+body {
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    /* Patrón sutil de papel antiguo */
+    background-image: linear-gradient(rgba(0,0,0,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+    user-select: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem 0;
+}
+
+/* TÍTULOS */
+h1 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+h2, .section-title {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    text-align: center;
+    color: var(--color-primary);
+    margin-bottom: 3rem;
+    padding-top: 1rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.6rem;
+}
+
+/* ANIMACIONES */
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+    100% { transform: scale(1); }
+}
+
+/* ANIMACIÓN: Despliegue de Título (Vintage) */
+@keyframes unrollIn {
+    0% { 
+        opacity: 0; 
+        transform: scaleY(0.1) rotateX(90deg);
+        transform-origin: top;
+    }
+    100% { 
+        opacity: 1; 
+        transform: scaleY(1) rotateX(0deg); 
+    }
+}
+
+/* ANIMACIÓN: Revelación de CTA (Vintage) */
+@keyframes revealTop {
+    0% { 
+        opacity: 0; 
+        transform: translateY(50px);
+    }
+    100% { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+
+/* CABECERA */
+header {
+    background-color: var(--color-primary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 4px solid var(--color-secondary);
+}
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 2px;
+}
+
+/* SECCIÓN HERO */
+.hero {
+    background-color: var(--color-card-bg);
+    text-align: center;
+    padding: 8rem 0 10rem;
+    border-bottom: 2px solid var(--color-text);
+}
+.hero .display-title {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    font-weight: 400;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+    opacity: 0; 
+    animation: unrollIn 1.2s ease-out 0.5s forwards; 
+    letter-spacing: 3px;
+}
+.hero .subtitle {
+    font-style: italic;
+    font-size: 1.2rem;
+}
+
+/* PRECIOS Y OFERTA */
+.old-price {
+    text-decoration: line-through;
+    color: #a0a0a0;
+    font-size: 1.5rem;
+    margin-right: 10px;
+}
+.new-price {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    border: 2px solid var(--color-secondary);
+    padding: 5px 15px;
+    background-color: var(--color-card-bg);
+    box-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+}
+
+/* BOTÓN CTA */
+.cta-button {
+    display: inline-block;
+    background-color: var(--color-secondary); 
+    color: var(--color-primary);
+    padding: 1rem 3rem;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 5px;
+    border: 2px solid var(--color-primary);
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); 
+    animation: pulse 2s infinite; 
+    letter-spacing: 1px;
+}
+.cta-button:hover { 
+    background-color: #e0c870;
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    animation: none;
+}
+
+/* SECCIÓN DE DETALLES (CATÁLOGO) */
+.details {
+    padding: 4rem 0;
+    background-color: var(--color-background);
+}
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+.game-card {
+    text-align: center;
+    padding: 2.5rem;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    border: 1px solid #e0d8c0;
+    transition: all 0.5s ease; 
+    cursor: default;
+    background-color: var(--color-card-bg);
+    position: relative;
+    
+    /* Efecto de aparición sutil al hacer scroll */
+    opacity: 0;
+    transform: translateY(15px) rotateZ(-1deg);
+}
+.game-card.visible {
+    opacity: 1;
+    transform: translateY(0) rotateZ(0deg);
+}
+.game-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    transform: translateY(-5px);
+}
+.game-card p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+/* ESTILOS DE IMÁGENES */
+.game-image {
+    width: 100%;
+    max-height: 200px; 
+    object-fit: cover;
+    border: 3px solid var(--color-text);
+    border-radius: 0;
+    margin-bottom: 20px;
+    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* LLAMADA A LA ACCIÓN FINAL */
+.final-cta {
+    background: var(--color-primary);
+    background: linear-gradient(90deg, #600000 0%, var(--color-primary) 100%);
+    color: white;
+    text-align: center;
+    padding: 5rem 0;
+    margin-top: 5rem;
+    border-top: 5px double var(--color-secondary);
+}
+.final-cta h2 {
+    color: white;
+    margin-bottom: 2.5rem;
+    text-shadow: none;
+    opacity: 0;
+    animation: revealTop 1s ease-out 0.2s forwards;
+}
+
+/* --- CARRITO Y MODAL --- */
+.cart-icon {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 2000;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s;
+    border: 3px solid var(--color-secondary);
+}
+.cart-icon:hover {
+    transform: scale(1.1);
+}
+.cart-symbol {
+    font-size: 2rem;
+}
+#cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    font-size: 1rem;
+    border-radius: 50%;
+    padding: 2px 8px;
+    font-weight: 700;
+    border: 1px solid var(--color-primary);
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 3000; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(3px);
+}
+.modal-content {
+    background-color: var(--color-card-bg);
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 500px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    animation: slideIn 0.3s ease-out;
+    border: 3px double var(--color-primary);
+}
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+.close-button:hover,
+.close-button:focus {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+#cart-items {
+    list-style: none;
+    padding: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    margin: 15px 0;
+}
+#cart-items li {
+    padding: 10px 0;
+    border-bottom: 1px dashed #e0d8c0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+}
+.cart-total {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: right;
+    margin-top: 20px;
+    color: var(--color-primary);
+}
+.remove-item-btn {
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    cursor: pointer;
+    font-size: 1.2rem;
+    margin-left: 10px;
+    transition: color 0.3s;
+}
+.remove-item-btn:hover {
+    color: var(--color-text);
+}
+.checkout-button {
+    width: 100%;
+    margin-top: 15px;
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    font-weight: 700;
+}
+.checkout-button:hover {
+    background-color: #FFEB3B;
+}
+.add-to-cart-btn {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 0;
+    cursor: pointer;
+    font-weight: 700;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+    border: 1px solid white;
+    text-transform: uppercase;
+}
+.add-to-cart-btn:hover {
+    background-color: #600000;
+}
+
+
+/* --- ESTILOS PARA LA ENCUESTA DE SATISFACCIÓN (VINTAGE) --- */
+
+.survey {
+    background-color: var(--color-card-bg);
+    text-align: center;
+    padding: 3rem 0 5rem;
+    border-top: 1px solid var(--color-text);
+    border-bottom: 5px solid var(--color-secondary);
+}
+
+.survey-title {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-primary);
+}
+
+.survey-subtitle {
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: var(--color-text);
+}
+
+.rating-stars {
+    font-size: 3rem;
+    color: #ccc; 
+    margin-bottom: 1rem;
+    cursor: pointer;
+    display: inline-block;
+    letter-spacing: 5px;
+}
+
+.rating-stars span {
+    transition: color 0.2s, transform 0.2s;
+    display: inline-block;
+}
+
+.rating-stars span:hover,
+.rating-stars span:hover ~ span {
+    transform: scale(1.1);
+}
+
+.rating-feedback {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.submit-survey-btn {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 0.8rem 2.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.submit-survey-btn:hover {
+    background-color: #600000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--color-text);
+    color: #f0e0d0;
+    text-align: center;
+    padding: 2rem 0;
+    font-size: 0.9rem;
+    border-top: 2px solid var(--color-secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero .display-title { font-size: 3rem; }
+    .new-price { font-size: 3rem; }
+    .game-card { padding: 1.5rem; }
+}
+
+@media (max-width: 480px) {
+    .hero .display-title { font-size: 2.2rem; }
+    .new-price { font-size: 2.5rem; }
+    .cta-button { padding: 0.8rem 2rem; font-size: 1rem; }
+    .cart-icon { width: 50px; height: 50px; font-size: 1.2rem; }
+    .rating-stars { font-size: 2.5rem; }
+}
+
+
+/* --- NUEVOS ESTILOS PARA LA CAJA Y LA DEMOSTRACIÓN --- */
+
+/* Contenedor principal de la caja con efecto 3D */
+.box-container {
+    perspective: 1000px; /* Para el efecto 3D */
+    height: 250px; /* Altura para contener ambos estados */
+    margin-bottom: 20px;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden; /* Asegura que los elementos que "salen" no se vean antes */
+}
+
+.box-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transition: all 1s ease-in-out;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    background-color: var(--color-card-bg);
+}
+
+.box-face.closed {
+    transform: rotateX(0deg);
+}
+
+.box-face.open {
+    transform: rotateX(-90deg); /* Se oculta rotando hacia el fondo */
+    opacity: 0;
+    pointer-events: none;
+    background-color: #f0f0f0; /* Color interior de la caja */
+    border: 3px solid var(--color-text); /* Borde que simula el cartón */
+}
+
+/* Estado de la caja abierta */
+.box-container.is-open #caja-cerrada {
+    transform: rotateX(90deg); /* Gira hacia afuera/arriba para ocultarse */
+    opacity: 0;
+}
+
+.box-container.is-open #caja-abierta {
+    transform: rotateX(0deg); /* Gira a la vista */
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Mensaje de abrir caja */
+.open-prompt {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 15px;
+    background-color: rgba(128, 0, 0, 0.8);
+    color: white;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 10; /* Asegura que esté por encima de la caja cerrada */
+}
+
+.box-container:hover .open-prompt {
+    opacity: 1;
+}
+
+/* Contenido de los juegos dentro de la caja abierta */
+.game-content-item {
+    width: 45%;
+    height: 45%;
+    margin: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+    text-align: center;
+    border-radius: 3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    
+    /* Animación inicial: oculto y ligeramente desplazado hacia abajo */
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out; /* Transición para cuando aparece */
+}
+
+/* Retardos para que cada juego "salga" secuencialmente */
+.box-container.is-open #game-item-domino {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition-delay: 0.3s; /* Aparece primero */
+}
+
+.box-container.is-open #game-item-loteria {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition-delay: 0.5s; /* Aparece un poco después */
+}
+
+.box-container.is-open #game-item-uno {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition-delay: 0.7s; /* Siguiente */
+}
+
+.box-container.is-open #game-item-baraja {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition-delay: 0.9s; /* Último en aparecer */
+}
+
+/* Colores de los juegos */
+.domino { background-color: #1a1a1a; }
+.loteria { background-color: #008000; }
+.uno { background-color: #e60000; }
+.baraja { background-color: #000080; }
+
+/* Botón de Demostración (Nuevo) */
+.demo-btn {
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+    border: 1px solid var(--color-text);
+    padding: 10px 20px;
+    border-radius: 0;
+    cursor: pointer;
+    font-weight: 700;
+    margin-top: 10px;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.demo-btn:hover {
+    background-color: #e0c870;
+}
+
+/* Modal de Demostración */
+.modal-demo {
+    max-width: 900px;
+}
+
+.demo-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: var(--color-primary);
+}
+
+#demo-content {
+    min-height: 400px;
+    padding: 20px;
+    border: 1px dashed var(--color-secondary);
+    background-color: white;
+    border-radius: 5px;
+    text-align: left;
+}
+
+.demo-game {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.demo-game h4 {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏺 Colección Vintage | Clásicos del Reencuentro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Gentium+Book+Basic:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+
+    <div id="cart-icon" class="cart-icon">
+        <span class="cart-symbol">🛍️</span> <span id="cart-count">0</span>
+    </div>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="toggleCart(false)">&times;</span>
+            <h2>Mi Cesta de Tesoros</h2>
+            <ul id="cart-items">
+            </ul>
+            <p class="cart-total">Total a Pagar: <span id="cart-total-price">$0.00</span></p>
+            <button class="cta-button checkout-button" onclick="alert('¡Iniciando Transacción!')">Formalizar Pedido</button>
+        </div>
+    </div>
+    
+    <div id="demo-modal" class="modal">
+        <div class="modal-content modal-demo">
+            <span class="close-button" onclick="toggleDemoModal(false)">&times;</span>
+            <h2 class="demo-title">🎬 Demostración de Juego</h2>
+            <div id="demo-content">
+                </div>
+            <button class="cta-button" onclick="toggleDemoModal(false)" style="width: 100%; margin-top: 20px;">Cerrar Demostración</button>
+        </div>
+    </div>
+    <header>
+        <div class="container">
+            <h1>🏺 Clásicos del Reencuentro</h1>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2 class="display-title">Una Noche de Juegos con Clase y Tradición.</h2>
+            <p class="subtitle">La colección esencial que evoca la nostalgia de las mejores veladas: </p>
+            <br>
+            <div class="price-offer">
+                <span class="old-price">$278.00</span>
+                <span class="new-price">$199.99</span>
+            </div>
+            <br>
+            <a href="#details" class="cta-button">VER EL CATÁLOGO COMPLETO</a>
+        </div>
+    </section>
+
+    <section class="details" id="details">
+        <div class="container">
+            <h2 class="section-title">Nuestra Seleccion de Paquetes.</h2>
+            <div class="game-grid">
+                
+                <div class="game-card paquete1" data-id="1" data-name="Paquete 1" data-price="278.00">
+                    <div class="box-container">
+                        <div id="caja-cerrada" class="box-face closed">
+                            <img src="Caja prototipo.png" alt="Caja Cerrada" class="game-image">
+                            <div class="open-prompt">Abrir y Ver Contenido 🎁</div>
+                        </div>
+                        <div id="caja-abierta" class="box-face open">
+                            <div id="game-item-domino" class="game-content-item domino">DOMINÓ</div>
+                            <div id="game-item-loteria" class="game-content-item loteria">LOTERÍA</div>
+                            <div id="game-item-uno" class="game-content-item uno">UNO</div>
+                            <div id="game-item-baraja" class="game-content-item baraja">BARAJA</div>
+                        </div>
+                    </div>
+                    <h3>Clásicos del Reencuentro</h3>
+                    <p>El paquete "Clásicos del Reencuentro" es la colección esencial que trasciende generaciones. Combina la tradición y la estrategia del Dominó y la Lotería con la velocidad de UNO y la versatilidad de las Barajas.</p>
+                    <button class="add-to-cart-btn" data-id="1">Añadir a la Cesta</button>
+                    <button class="demo-btn" data-game="paquete1">Ver Demo de Juego 🎲</button>
+                </div>
+
+                <div class="game-card paquete2" data-id="2" data-name="Paquete 2" data-price="220.00">
+                    <img src="Caja prototipo2.png" alt="Imagen del paquete2" class="game-image">
+                    <h3>El Trío Dinámico de la Reunión</h3>
+                    <p>Una colección curada que garantiza el entretenimiento inmediato y sin complicaciones. Combina la nostalgia social de la Lotería con la estrategia silenciosa del Dominó y la adrenalina ruidosa de UNO.</p>
+                    <button class="add-to-cart-btn" data-id="2">Añadir a la Cesta</button>
+                    <button class="demo-btn" data-game="paquete2">Ver Demo de Juego 🎲</button>
+                </div>
+                
+                <div class="game-card paquete3" data-id="3" data-name="Paquete 3" data-price="150.00">
+                    <img src="Caja prototipo2.png" alt="Imagen del paquete3" class="game-image">
+                    <h3>Dúo de la Adrenalina Social</h3>
+                    <p>Este paquete combina a la perfección la emoción de la tradición con la diversión frenética y moderna. Lotería para una experiencia grupal y UNO para inyectar velocidad, caos y competencia amistosa.</p>
+                    <button class="add-to-cart-btn" data-id="3">Añadir a la Cesta</button>
+                    <button class="demo-btn" data-game="paquete3">Ver Demo de Juego 🎲</button>
+                </div>
+
+                <div class="game-card paquete4" data-id="4" data-name="Paquete 4" data-price="160.00">
+                    <img src="Caja prototipo2.png" alt="Imagen del paquete4" class="game-image">
+                    <h3>Dúo de Estrategia Clásica</h3>
+                    <p>La combinación definitiva para los amantes del pensamiento táctico y la competencia tranquila. Incluye la versatilidad infinita de las Barajas y la profundidad matemática del Dominó.</p>
+                    <button class="add-to-cart-btn" data-id="4">Añadir a la Cesta</button>
+                    <button class="demo-btn" data-game="paquete4">Ver Demo de Juego 🎲</button>
+                </div>
+            </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container">
+            <h2 class="section-title">Adquiera estos tesoros hoy.</h2>
+            <a href="#details" class="cta-button">IR AL CATÁLOGO</a>
+        </div>
+    </section>
+
+    <section class="survey">
+        <div class="container">
+            <h2 class="survey-title">🤝 ¿Cómo fue su experiencia con nosotros?</h2>
+            <p class="survey-subtitle">Su opinión es invaluable para nuestra distinguida tradición.</p>
+            
+            <div class="rating-stars" data-score="0">
+                <span data-value="1">★</span>
+                <span data-value="2">★</span>
+                <span data-value="3">★</span>
+                <span data-value="4">★</span>
+                <span data-value="5">★</span>
+            </div>
+
+            <p class="rating-feedback" id="feedback-message">Haga clic en una estrella para evaluar (1 es Pobre, 5 es Excelente).</p>
+            <button class="submit-survey-btn" onclick="submitSurvey()">Enviar Evaluación</button>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Clásicos del Reencuentro | Establecido con Elegancia</p>
+            <p>Política de Envíos y Devoluciones | Preguntas al Servidor | Contacto</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script> 
+</body>
+</html>
